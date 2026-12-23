@@ -45,7 +45,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(28, 36, 28, 24)
         }
-        val heading = TextView(this).apply { text = "Galeri Yedekleme"; textSize = 25f }
+        val heading = TextView(this).apply { text = "Canad AI"; textSize = 25f }
         usernameInput = EditText(this).apply { hint = "Kullanıcı adı (2-30 karakter)"; setSingleLine(true) }
         serverInput = EditText(this).apply { hint = "Sunucu adresi (https://...)"; setSingleLine(true) }
         tokenInput = EditText(this).apply { hint = "Yükleme anahtarı"; setSingleLine(true) }

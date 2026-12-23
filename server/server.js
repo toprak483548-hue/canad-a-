@@ -67,7 +67,14 @@ const upload = multer({
 app.get("/", (_req, res) => res.send("Galeri Yedekleme API is running."));
 app.post("/api/upload", uploadAuth, upload.single("file"), (req, res) => {
   if (!req.file) return res.status(400).json({ error: "No file received" });
+  const username = String(req.body.username || "").trim().replace(/\\s+/g, " ");
+  const usernameLength = Array.from(username).length;
+  if (usernameLength < 2 || usernameLength > 30 || !/^[\\p{L}\\p{N} _.-]+$/u.test(username)) {
+    fs.unlink(req.file.path, () => {});
+    return res.status(400).json({ error: "Username must be 2-30 letters/numbers/spaces or . _ -" });
+  }
   const record = {
+    username,
     name: req.file.filename,
     originalName: path.basename(req.body.originalName || req.file.originalname || "media"),
     mimeType: req.file.mimetype,

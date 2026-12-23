@@ -16,3 +16,7 @@ server klasöründe npm install çalıştırın, .env.example dosyasını .env o
 - Kısmi medya izni verilirse tüm galeri yedeklenemez.
 - APK içine gömülen ortak yükleme token'ı teknik olarak çıkarılabilir. Bu nedenle mevcut örnek yalnızca kontrollü test içindir; halka açık dağıtımdan önce kullanıcı bazlı, süreli yükleme anahtarı, hız/kota sınırı ve kötüye kullanım koruması eklenmelidir.
 - Bu kaynak kodu henüz gerçek cihazda derlenip test edilmiş bir sürüm olarak kabul edilmemelidir; Actions derleme sonucu ayrıca kontrol edilmelidir.
+
+
+## Kullanıcı adına göre ayırma
+Uygulama yedekleme başlamadan önce 2-30 karakterlik bir kullanıcı adı ister. Bu ad her medya kaydıyla birlikte sunucuya gönderilir; yönetici panelinde dosyalar kullanıcı adı başlıkları altında ayrı ayrı listelenir. Kullanıcı adı kişinin beyan ettiği etikettir, doğrulanmış hesap/kimlik değildir; aynı adı başka biri de yazabilir.

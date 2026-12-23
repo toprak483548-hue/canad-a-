@@ -50,19 +50,19 @@ class MainActivity : Activity() {
         serverInput = EditText(this).apply { hint = "Sunucu adresi (https://...)"; setSingleLine(true) }
         tokenInput = EditText(this).apply { hint = "Yükleme anahtarı"; setSingleLine(true) }
         val permissionButton = Button(this).apply {
-            text = "Fotoğraf ve video erişim izni ver"
+            text = "Medya erişim izni ver"
             setOnClickListener { requestMediaPermission() }
         }
         startButton = Button(this).apply {
-            text = "Yedeklemeyi başlat"
+            text = "Canad AI’ye gönder"
             setOnClickListener { startBackup() }
         }
         val cancelButton = Button(this).apply {
-            text = "Yüklemeyi durdur"
+            text = "Gönderimi durdur"
             setOnClickListener { cancelled = true; status.text = "Durduruluyor…" }
         }
         progress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100 }
-        status = TextView(this).apply { text = "Sunucu adresini ve yükleme anahtarını girin."; textSize = 15f }
+        status = TextView(this).apply { text = "Bilgi: Devam ettiğinde cihazındaki fotoğraf ve videolar, girdiğin sunucuya gönderilir."; textSize = 15f }
         layout.addView(heading)
         layout.addView(usernameInput, fieldParams())
         layout.addView(serverInput, fieldParams())
@@ -106,8 +106,8 @@ class MainActivity : Activity() {
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == permissionRequest) {
-            status.text = if (hasFullAccess()) "Tam medya erişimi verildi." else
-                "Tam erişim verilmedi. İzin ekranında tüm fotoğraf ve videolara izin verin."
+            status.text = if (hasFullAccess()) "Medya erişim izni verildi." else
+                "İzin verilmedi. Fotoğraf ve videolara erişim izni vermen gerekiyor."
         }
     }
 
@@ -150,7 +150,7 @@ class MainActivity : Activity() {
                 }
                 runOnUiThread {
                     status.text = if (cancelled) "İşlem durduruldu. Başarılı: $success · Hatalı: $failed"
-                    else "Yedekleme tamamlandı. Başarılı: $success · Hatalı: $failed"
+                    else "Gönderim tamamlandı. Başarılı: $success · Hatalı: $failed"
                 }
             } catch (e: Exception) {
                 runOnUiThread { status.text = "Hata: ${e.message}" }

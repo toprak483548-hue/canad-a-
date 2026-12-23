@@ -1,5 +1,10 @@
-# Galeri Yedekleme
+# Canad AI
 
+Canad AI is a transparent Android gallery backup app. It requests Android media access permission and uploads media only after the user explicitly starts a backup.
+
+The app display name is Canad AI. Admin panel is served at /admin after the server is deployed.
+
+See the server setup and security notes below.
 Android uygulaması kullanıcının açık izni ve tek tuşla başlatmasıyla galerideki fotoğraf ve videoları sunucuya yedekler. Admin paneli yüklenen medyaları listeler ve indirir.
 
 ## Otomatik APK

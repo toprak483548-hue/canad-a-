@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galeri Yedekleme - Admin</title>
+<style>
+body{font:16px system-ui;margin:0;background:#f4f6f8;color:#17202a}main{max-width:980px;margin:32px auto;padding:0 16px}
+h1{font-size:26px}.muted{color:#64748b}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+article{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:12px;overflow:hidden}
+img,video{width:100%;height:180px;object-fit:contain;background:#111827;border-radius:8px}a{color:#155eef}
+</style></head><body><main><h1>Galeri Yedekleme</h1><p class="muted" id="status">Yüklemeler getiriliyor…</p>
+<div class="grid" id="items"></div></main><script>
+async function load(){
+ const status=document.getElementById('status'), root=document.getElementById('items');
+ try{
+  const r=await fetch('/api/files'); if(!r.ok) throw new Error('Liste alınamadı');
+  const files=await r.json(); root.innerHTML=''; status.textContent='Toplam '+files.length+' dosya';
+  for(const f of files){
+   const card=document.createElement('article');
+   const media=document.createElement(f.mimeType.startsWith('video/')?'video':'img');
+   if(media.tagName==='VIDEO'){media.controls=true;media.preload='metadata';} else media.alt=f.originalName;
+   media.src='/api/download/'+encodeURIComponent(f.name);
+   const title=document.createElement('p'); title.textContent=f.originalName;
+   const meta=document.createElement('p'); meta.className='muted';
+   meta.textContent=(f.size/1024/1024).toFixed(2)+' MB · '+new Date(f.uploadedAt).toLocaleString();
+   const link=document.createElement('a'); link.href=media.src; link.textContent='İndir'; link.download=f.originalName;
+   card.append(media,title,meta,link); root.append(card);
+  }
+ }catch(e){status.textContent=e.message;}
+}
+load();
+</script></body></html>

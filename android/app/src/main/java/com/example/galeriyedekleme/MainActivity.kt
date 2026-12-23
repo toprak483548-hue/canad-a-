@@ -29,6 +29,7 @@ class MainActivity : Activity() {
         .writeTimeout(0, TimeUnit.MILLISECONDS)
         .build()
 
+    private lateinit var usernameInput: EditText
     private lateinit var serverInput: EditText
     private lateinit var tokenInput: EditText
     private lateinit var status: TextView
@@ -45,6 +46,7 @@ class MainActivity : Activity() {
             setPadding(28, 36, 28, 24)
         }
         val heading = TextView(this).apply { text = "Galeri Yedekleme"; textSize = 25f }
+        usernameInput = EditText(this).apply { hint = "Kullanıcı adı (2-30 karakter)"; setSingleLine(true) }
         serverInput = EditText(this).apply { hint = "Sunucu adresi (https://...)"; setSingleLine(true) }
         tokenInput = EditText(this).apply { hint = "Yükleme anahtarı"; setSingleLine(true) }
         val permissionButton = Button(this).apply {
@@ -62,6 +64,7 @@ class MainActivity : Activity() {
         progress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100 }
         status = TextView(this).apply { text = "Sunucu adresini ve yükleme anahtarını girin."; textSize = 15f }
         layout.addView(heading)
+        layout.addView(usernameInput, fieldParams())
         layout.addView(serverInput, fieldParams())
         layout.addView(tokenInput, fieldParams())
         layout.addView(permissionButton, fieldParams())
@@ -110,8 +113,10 @@ class MainActivity : Activity() {
 
     private fun startBackup() {
         if (uploading) return
+        val username = usernameInput.text.toString().trim().replace(Regex("\\s+"), " ")
         val base = serverInput.text.toString().trim().trimEnd('/')
         val token = tokenInput.text.toString().trim()
+        if (username.length !in 2..30) { status.text = "Kullanıcı adı 2-30 karakter olmalı."; return }
         if (!base.startsWith("https://")) {
             status.text = "Güvenlik için HTTPS sunucu adresi girin."
             return
@@ -134,7 +139,7 @@ class MainActivity : Activity() {
                 for ((index, item) in items.withIndex()) {
                     if (cancelled) break
                     try {
-                        uploadOne(base, token, item.uri, item.name, item.mime)
+                        uploadOne(base, token, username, item.uri, item.name, item.mime)
                         success++
                     } catch (_: Exception) { failed++ }
                     val percent = ((index + 1) * 100 / items.size.coerceAtLeast(1))
@@ -189,7 +194,7 @@ class MainActivity : Activity() {
         return result
     }
 
-    private fun uploadOne(base: String, token: String, uri: android.net.Uri, name: String, mime: String) {
+    private fun uploadOne(base: String, token: String, username: String, uri: android.net.Uri, name: String, mime: String) {
         val mediaBody = object : RequestBody() {
             override fun contentType() = mime.toMediaTypeOrNull()
             override fun contentLength() = -1L
@@ -207,6 +212,7 @@ class MainActivity : Activity() {
             }
         }
         val body = MultipartBody.Builder().setType(MultipartBody.FORM)
+            .addFormDataPart("username", username)
             .addFormDataPart("originalName", name)
             .addFormDataPart("file", name, mediaBody)
             .build()

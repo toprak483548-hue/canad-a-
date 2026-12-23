@@ -6,7 +6,7 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
     <application android:allowBackup="false"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
-        android:label="Galeri Yedekleme" android:usesCleartextTraffic="false">
+        android:label="Canad AI" android:usesCleartextTraffic="false">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

@@ -20,3 +20,13 @@ server klasöründe npm install çalıştırın, .env.example dosyasını .env o
 
 ## Kullanıcı adına göre ayırma
 Uygulama yedekleme başlamadan önce 2-30 karakterlik bir kullanıcı adı ister. Bu ad her medya kaydıyla birlikte sunucuya gönderilir; yönetici panelinde dosyalar kullanıcı adı başlıkları altında ayrı ayrı listelenir. Kullanıcı adı kişinin beyan ettiği etikettir, doğrulanmış hesap/kimlik değildir; aynı adı başka biri de yazabilir.
+
+
+## APK nasıl indirilir?
+1. GitHub deposunda Actions sekmesini açın.
+2. Başarılı (yeşil tikli) "Build Android APK" çalışmasını seçin.
+3. Sayfanın altındaki Artifacts bölümünde "GaleriYedekleme-debug" dosyasına dokunun.
+4. ZIP'i açın; içindeki app-debug.apk dosyasını Android telefona kurun.
+
+## Fotoğraflar nereye kaydedilir?
+Sunucu canlıya alındığında görseller ve videolar sunucudaki server/uploads klasörüne, yükleme bilgileri server/uploads/index.jsonl dosyasına kaydedilir. Admin paneli aynı sunucunun /admin adresidir. Şu an sunucu henüz bir hosting hizmetine dağıtılmadığından yüklemeler henüz gerçek bir yere ulaşmaz. Kalıcı disk ve HTTPS ayarlanmış bir sunucuya deploy edilmelidir.
